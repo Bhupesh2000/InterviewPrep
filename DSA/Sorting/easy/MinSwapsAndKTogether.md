@@ -19,21 +19,77 @@ Constraints:
 1 ≤ k ≤ 106
 */
 
+Approach 1
+Brute force: O(n²) time, O(1) space
+
+For every start, count the 0s in the window. % n handles the wrap-around.
+int minSwaps(vector<int>& nums) {
+    int n = nums.size(), ones = 0;
+    for (int x : nums) ones += x;
+
+    int ans = n;
+    for (int start = 0; start < n; start++) {
+        int bad = 0;
+        for (int j = 0; j < ones; j++)
+            if (nums[(start + j) % n] == 0) bad++;
+        ans = min(ans, bad);
+    }
+    return ans;
+}
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+Approach 2
+Doubled array + prefix sum: O(n) time, O(n) space
+The brute force recounts the 0s in every window. Two changes avoid that:
+Double the array, so a wrapped window becomes a normal contiguous one: [1,1,0,0,1] becomes [1,1,0,0,1,1,1,0,0,1].
+Store prefix counts of 0s, so each window's count takes O(1).
+
+int minSwaps(vector<int>& nums) {
+    int n = nums.size(), ones = 0;
+    for (int x : nums) ones += x;
+
+    vector<int> a(nums);
+    a.insert(a.end(), nums.begin(), nums.end());
+
+    vector<int> pre(2 * n + 1, 0);      // pre[i] = zeros in the first i elements
+    for (int i = 0; i < 2 * n; i++)
+        pre[i + 1] = pre[i] + (a[i] == 0);
+
+    int ans = n;
+    for (int start = 0; start < n; start++)
+        ans = min(ans, pre[start + ones] - pre[start]);
+    return ans;
+}
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+Approach 3
 class Solution {
   public:
     int minSwap(vector<int>& arr, int k) {
         // code here
-        int i = 0, j = arr.size() - 1;
-        int swaps = 0;
-        while(i < j && arr[i] <= k) i ++;
-        while(i < j && arr[j] > k) j --;
-        while(i < j){
-            swaps ++;
-            i ++;
-            j --;
-            while(i < j && arr[i] <= k) i ++;
-            while(i < j && arr[j] > k) j --;
+        int n = arr.size();
+        int good = 0;
+        for(int i = 0; i < n; i++){
+            if(arr[i] <= k) good ++;
         }
-        return swaps;
+        
+        if(good == 0 || good == n) return 0;
+        
+        int bad = 0;
+        for (int i = 0; i < good; i++)
+            if (arr[i] > k) bad++;
+    
+        int ans = bad;
+    
+        // slide the window
+        for (int i = good; i < n; i++) {
+            if (arr[i] > k) bad++;           // enters
+            if (arr[i - good] > k) bad--;    // leaves
+            ans = min(ans, bad);
+        }
+        return ans;
     }
 };
+

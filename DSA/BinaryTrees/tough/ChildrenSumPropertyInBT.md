@@ -5,15 +5,15 @@ Note: The structure of the tree can't be changed and the node values can't be de
 
 Example:
 Input:   50
-           /   \    
-       7         2
-   /     \     /   \
-  3      5  1      30
-Output: 50
-             /   \    
-         19       31 
-     /    \      /   \
-  14      5  1      30
+        /   \    
+    7         2
+/     \     /   \
+3      5  1      30
+Output:       50
+            /   \    
+        19       31 
+    /    \      /   \
+14      5  1      30
 Explanation: For every node, now its value is equal to the sum of values of its immediate left and right child. One more possible solution is:
 
                79
