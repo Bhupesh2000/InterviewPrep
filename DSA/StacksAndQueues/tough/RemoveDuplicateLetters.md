@@ -18,6 +18,8 @@ s consists of lowercase English letters.
 */
 
 Brute force solution - make all the subsequences and return the one with all the characters and smallest lexographical
+Time: O(2ⁿ · n), since there are 2ⁿ subsequences and each takes O(n) to build and check.
+Space: O(n) for the recursion and the current subsequence, if you only keep the best answer so far.
 
 Optimised Soltion - Using stack, an extra vector to store the last index of the elemnt and an unordered_set
 class Solution {
