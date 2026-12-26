@@ -44,6 +44,20 @@ m == workers.length
 0 <= tasks[i], workers[j], strength <= 10^9
 */
 
+Brute force Approach: use recursion to try every possible assignment. For each task, there are three kinds of choice:
+
+Skip the task.
+Give it to any unused worker with workers[j] >= tasks[i], without a pill.
+Give it to any unused worker with workers[j] + strength >= tasks[i], using a pill, if any are left.
+
+Return the maximum number of tasks assigned across all the paths.
+
+Time: O((2m + 1)ⁿ) as an upper bound, for n tasks and m workers. Each task has up to 2m + 1 choices: skip, or one of m workers with or without a pill.
+
+Space: O(n + m) for the recursion depth and the used array.
+
+--------------------------------------------------------------------------------------------------------------------------------------------
+
 Sort both tasks and workers
 
 Perform binary search on number of tasks to assign
