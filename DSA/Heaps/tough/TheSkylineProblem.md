@@ -27,6 +27,13 @@ Constraints:
 buildings is sorted by lefti in non-decreasing order.
 */
 
+
+Approach 1 - 
+For each point(from starting to end), check what is the highest point at that point. If the highest is same as previous dont add it else push into the result vector.
+TC - O((maxCoord - minCoord) * N), SC - O(1)
+
+
+Approach 2 -
 class Solution {
 public:
     vector<vector<int>> getSkyline(vector<vector<int>>& buildings) {

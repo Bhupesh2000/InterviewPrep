@@ -47,3 +47,6 @@ public:
         return res;
     }
 };
+
+Brute force: O(n! · n) time
+Generate every permutation and return the first one with no equal neighbours.

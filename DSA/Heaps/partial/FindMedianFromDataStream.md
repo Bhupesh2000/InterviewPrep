@@ -62,6 +62,9 @@ public:
 
 TC - O(N*N), SC - O(N)
 
+*** another approach is rather than using insertion sort, binary search can be used to get the index where the element needs to be inducted. But the bottleneck will be shifting all the elements in the vector which will be O(N).
+TC - O(N * (N + logN)), SC - O(N)
+
 --------------------------------------------------------------------------------------------------------------------------------------------
 
 Approach 2 - using two heaps(max and min)

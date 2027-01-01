@@ -23,6 +23,70 @@ n == quality.length == wage.length
 1 <= quality[i], wage[i] <= 10^4
 */
 
+Approach 1 - Brute force
+Try every group of k workers with hire/skip recursion, work out its cost, and keep the minimum.
+
+double solve(vector<int>& quality, vector<int>& wage, int i, int k,
+             int sumQ, double maxRatio) {
+    if (k == 0) return sumQ * maxRatio;
+    if (i == quality.size()) return DBL_MAX;               // not enough workers
+
+    double skip = solve(quality, wage, i + 1, k, sumQ, maxRatio);
+    double hire = solve(quality, wage, i + 1, k - 1, sumQ + quality[i],
+                        max(maxRatio, (double)wage[i] / quality[i]));
+    return min(skip, hire);
+}
+
+double mincostToHireWorkers(vector<int>& quality, vector<int>& wage, int k) {
+    return solve(quality, wage, 0, k, 0, 0.0);
+}
+
+Time: O(2ⁿ), since each worker is hired or skipped
+Space: O(n) for the recursion
+
+--------------------------------------------------------------------------------------------------------------------------------------------
+
+Approach 2
+
+The cost is rate × (sum of qualities). The brute force picks the group first and then finds its rate. Here we do the reverse: pick the rate first, then find the cheapest group for it.
+
+Which rates should you try?
+
+The best rate is always the largest ratio in the group, so it must be some worker's ratio. That leaves only n rates to try.
+
+For one fixed rate
+Who accepts it? Worker j gets rate × quality[j], which must be at least wage[j]. That means ratio[j] <= rate.
+Who should you hire? The rate is now fixed, so the only way to lower the cost is to lower the sum of qualities. Pick the k workers with the smallest quality among those who accept.
+If fewer than k accept, skip this rate.
+
+double mincostToHireWorkers(vector<int>& quality, vector<int>& wage, int k) {
+    int n = quality.size();
+    double ans = DBL_MAX;
+
+    for (int i = 0; i < n; i++) {
+        double rate = (double)wage[i] / quality[i];      // fix the rate
+
+        vector<int> accepted;
+        for (int j = 0; j < n; j++)
+            if ((double)wage[j] / quality[j] <= rate)
+                accepted.push_back(quality[j]);
+
+        if (accepted.size() < k) continue;
+        sort(accepted.begin(), accepted.end());
+
+        int sumQ = 0;
+        for (int j = 0; j < k; j++) sumQ += accepted[j]; // k smallest
+        ans = min(ans, sumQ * rate);
+    }
+    return ans;
+}
+
+Time: n rates × O(n log n) for sorting = O(n² log n)
+Space: O(n)
+
+--------------------------------------------------------------------------------------------------------------------------------------------
+
+Approach 3
 class Solution {
 public:
     double mincostToHireWorkers(vector<int>& quality, vector<int>& wage, int k) {

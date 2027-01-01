@@ -49,3 +49,11 @@ public:
 };
 
 TC - O(NlogN), SC - O(1)
+
+Brute force approach
+Sort the intervals by start, so you only need to compare each one with the last kept interval.
+For each interval, you have two choices:
+Remove it: add 1 to the count and move on.
+Keep it: allowed only if its start is >= the end of the last kept interval.
+Return the minimum removals across both choices.
+TC - O(2^n), SC - O(n) -> recrusion depth
